@@ -1,0 +1,22 @@
+#!/bin/bash
+
+KATALOG="$1"
+PLIK_TXT="$2"
+> "$PLIK_TXT" #czyszczenie pliku i tworzenie nowego pliku jeśli wcześniej nie istnial
+
+for plik in "$KATALOG"/*.txt
+do
+	if [[ "$plik" -ef "$PLIK_TXT" ]] #jesli plik jest tym samym plikiem co PLIK_TXT to przejdz do nastepnego pliku
+	then
+		continue
+	fi
+	LICZBA_LINI=0
+	LICZBA_WYSTAPIEN=0
+	LINIE=$(wc -l < "$plik")
+	((LICZBA_LINI+=LINIE))
+	PRZECINKI=$(grep -o , "$plik" | wc -l)
+	((LICZBA_WYSTAPIEN+=PRZECINKI))
+	WLASCICIEL=$(stat -c '%U' "$plik")
+	echo -e "Nazwa pliku: $(basename "$plik")\nwlasciciel pliku: $WLASCICIEL\nliczba linii: $LICZBA_LINI\nliczba wystapien: $LICZBA_WYSTAPIEN" >> "$PLIK_TXT"
+
+done

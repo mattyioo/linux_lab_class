@@ -1,0 +1,12 @@
+#!/bin/bash
+
+read -p "Czy jest listopad? " ODP
+
+case $ODP in
+	'T' | 't')
+	exit 1;;
+	'N' | 'n')
+	exit 0;;
+	*)
+	exit 2;;
+esac

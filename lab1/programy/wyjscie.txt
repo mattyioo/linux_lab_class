@@ -1,0 +1,8 @@
+Nazwa pliku: plik1.txt
+wlasciciel pliku: mefu2
+liczba linii: 3
+liczba wystapien: 9
+Nazwa pliku: plik2.txt
+wlasciciel pliku: mefu2
+liczba linii: 5
+liczba wystapien: 15

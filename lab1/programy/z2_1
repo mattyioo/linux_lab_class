@@ -1,0 +1,15 @@
+#!/bin/bash
+
+KATALOG="$1"
+LICZBA_LINII=0
+LICZBA_PRZECINKOW=0
+
+for plik in "$KATALOG"/*.txt #iterowanie wylacznie po plikach tekstowych
+do
+	LINIE=$(wc -l < "$plik") #zliczanie liczby linii
+	((LICZBA_LINII+=LINIE))
+	PRZECINKI=$(grep -o , "$plik" | wc -l) #zliczanie liczby przecinkow
+	((LICZBA_PRZECINKOW+=PRZECINKI))
+done
+echo "Liczba linii: $LICZBA_LINII"
+echo "Liczba przecinkow: $LICZBA_PRZECINKOW"

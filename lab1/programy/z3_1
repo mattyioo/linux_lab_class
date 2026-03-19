@@ -1,0 +1,4 @@
+#!/bin/bash
+
+read -p "Wprowadz nowe haslo: " HASLO
+echo "$HASLO"

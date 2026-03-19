@@ -1,0 +1,14 @@
+#!/bin/bash
+
+
+read -p "Wprowadz nowe haslo: " HASLO
+LICZBA_ZNAKOW=$(echo -n "$HASLO" | wc -c)
+MALE=$(echo "$HASLO" | grep -o '[a-z]' | wc -l)
+DUZE=$(echo "$HASLO" | grep -o '[A-Z]' | wc -l)
+CYFRY=$(echo "$HASLO" | grep -o '[0-9]' | wc -l)
+ZNAKI_SPEC=$(echo "$HASLO" | grep -o . | grep -v '[a-z]\|[A-Z]\|[0-9]' | wc -l) #-v szuka rzeczy ktore nie pasuja do wzorca
+#znak kropki w grep -o . oznacza kazdy dowolny znak, czyli w tym przypadku grep -o . wyswietli kazdy znak w nowej linii
+echo "Liczba wszystkich znakow: $LICZBA_ZNAKOW"
+echo "LIczba malych liter: $MALE"
+echo "Liczba wielkich liter: $DUZE"
+echo "Liczba znakow specjalnych: $ZNAKI_SPEC"

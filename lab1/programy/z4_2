@@ -1,0 +1,9 @@
+#!/bin/bash
+./z4_1
+VALUE=$(echo $?)
+if [[ $VALUE -eq 2 ]] #jesli wartosc zwrocona przez skrypt z4_1 jest rowna 2
+then			#to skrypt zwroci kod bledu 256 w przeciwnym razie
+	exit 256	#skrypt zadziala standardowo, kod bledow sa modulo 256 wiec echo $? zwroci 0
+else
+	echo $VALUE
+fi

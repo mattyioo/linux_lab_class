@@ -1,0 +1,24 @@
+#!/bin/bash
+
+while :
+do
+read -p "Wprowadz nowe haslo: " HASLO
+
+LICZBA_ZNAKOW=$(echo -n "$HASLO" | wc -c)
+MALE=$(echo "$HASLO" | grep -o '[a-z]' | wc -l)
+DUZE=$(echo "$HASLO" | grep -o '[A-Z]' | wc -l)
+CYFRY=$(echo "$HASLO" | grep -o '[0-9]' | wc -l) 
+ZNAKI_SPEC=$(echo "$HASLO" | grep -o . | grep -v '[a-z]\|[A-Z]\|[0-9]' | wc -l) #-v szuka rzeczy ktore nie pasuja do wzorca
+# znak '.' oznacza dowolny jeden znak, czyli grep wypisuje kazdy  znak w nowej linii i potem grep -v analizuje te linie i szuka takich w ktorych nie ma wzorca po czym wc -l zlicza te linie
+echo "Liczba wszystkich znakow: $LICZBA_ZNAKOW"
+echo "LIczba malych liter: $MALE"
+echo "Liczba wielkich liter: $DUZE"
+echo "Liczba znakow specjalnych: $ZNAKI_SPEC"
+if [[ $LICZBA_ZNAKOW -ge 8 && $MALE -gt 0 && $DUZE -gt 0 && $CYFRY -gt 0 && $ZNAKI_SPEC -gt 0 ]]
+then
+	echo "Haslo silne!"
+	break
+else
+	echo "Haslo jest za slabe! Sprobuj ponownie."
+fi
+done

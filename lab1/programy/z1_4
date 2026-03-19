@@ -1,0 +1,19 @@
+#!/bin/bash
+
+TEKST="$1"
+if [[ "$2" =~ ^Wyswietl[[:space:]]([0-9]+)[[:space:]]razy$ ]] #sprawdzenie czy drugi argument jest zgodny ze wzorcem
+then
+LICZBA=$(echo "$2" | grep -o '[0-9]\+') #wyciagniecie liczby z argumentu
+if [[ $LICZBA -gt 0 ]]
+then
+	while [[ $LICZBA -gt 0 ]]
+	do
+		echo "$TEKST"
+		((LICZBA --))
+	done #wyswietlenie podanego tekstu podana ilosc razy
+else
+	echo "Nie chciales wyswietlic napisu" 
+fi
+else
+	echo "Zly format podany w drugim argumencie"
+fi
